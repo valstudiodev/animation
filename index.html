@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <style>
+      /* 1. Початковий стан: коли атрибут порожній */
+      [init-page-loader] {
+         opacity: 0 !important;
+         visibility: hidden !important;
+         background-color: #292F36;
+         /* Твій колір */
+         transition: opacity 0.6s ease-in-out, visibility 0.6s;
+      }
+
+      /* 2. Стан після завантаження: коли ми додаємо значення "ready" */
+      [init-page-loader="ready"] {
+         opacity: 1 !important;
+         visibility: visible !important;
+      }
+   </style>
+   <title>Animation</title>
+</head>
+
+<body init-page-loader>
+
+   <div class="wrapper">
+      <!-- <header class="header">
+         <div class="header__container">
+            <div class="header__inner">
+               <figure class="header__logo">
+                  <img src="" alt="">
+               </figure>
+               <nav class="header__menu menu-header menu-dropdown">
+                  <ul class="menu-header__list menu-dropdown__list">
+                     <li class="menu-header__item menu-dropdown__item menu-dropdown__item--submenu">
+                        <a href="#" class="menu-header__link menu-dropdown__link">Products</a>
+                        <ul class="menu-dropdown__submenu submenu-dropdown">
+                           <li><a href="#" class="submenu-dropdown__link">Item 1</a></li>
+                           <li><a href="#" class="submenu-dropdown__link">Item 2</a></li>
+                        </ul>
+                     </li>
+                     <li class="menu-header__item menu-dropdown__item menu-dropdown__item--submenu">
+                        <a href="#" class="menu-header__link menu-dropdown__link">About</a>
+                        <ul class="menu-dropdown__submenu submenu-dropdown">
+                           <li><a href="#" class="submenu-dropdown__link">Item 1</a></li>
+                           <li><a href="#" class="submenu-dropdown__link">Item 2</a></li>
+                           <li><a href="#" class="submenu-dropdown__link">Item 3</a></li>
+                           <li><a href="#" class="submenu-dropdown__link">Item 4</a></li>
+                        </ul>
+                     </li>
+                  </ul>
+               </nav>
+               <button class="icon-menu">
+                  <span></span>
+               </button>
+            </div>
+         </div>
+      </header> -->
+
+      <main class="page">
+         <div class="page__container">
+            <section style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+               <h1>Scroll down ↓</h1>
+            </section>
+
+            <div class="block block--anim block--up" data-threshold="0.1" data-delay="200">
+               <h2>I'm a single block</h2>
+               <p>I'm showing up from the shutdown 200ms</p>
+            </div>
+
+            <div class="block-cards block-cards--anim cards" data-step="200" data-delay="300" data-threshold="0.1">
+               <div class="cards__item anim-child">Cart 1</div>
+               <div class="cards__item anim-child">Cart 2</div>
+               <div class="cards__item anim-child">Cart 3</div>
+               <div class="cards__item anim-child">Cart 4</div>
+            </div>
+
+            <div class="block block--anim block--zoom" data-once="false">
+               <h2>I show up every time</h2>
+               <p>My class appears when I leave the screen</p>
+            </div>
+
+            <div class="block-container">
+               <h2 class="block-container__title">block-container</h2>
+               <ul class="block-container__list list-block list-block--anim" data-step="200" data-delay="200"
+                  data-threshold="0.1" data-once="true">
+                  <li class="list-block__item anim-child">Item 1</li>
+                  <li class="list-block__item anim-child">Item 2</li>
+                  <li class="list-block__item anim-child">Item 3</li>
+                  <li class="list-block__item anim-child">Item 4</li>
+               </ul>
+            </div>
+
+            <section style="height: 100vh;"></section>
+         </div>
+      </main>
+
+      <footer class="footer">
+         <div class="footer__container">
+            <p>Footer</p>
+         </div>
+      </footer>
+   </div>
+
+
+   <div id="app"></div>
+   <script type="module" src="src/main.js"></script>
+</body>
+
+</html>

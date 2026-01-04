@@ -1,0 +1,112 @@
+@use '../settings/settings' as *;
+@use '../settings/mixins' as *;
+
+.page {
+   padding-top: toRem(200);
+
+   &__container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: toRem(100);
+   }
+}
+
+h1 {
+   font-size: toRem(40);
+}
+
+.block {
+   padding: toRem(40);
+   background: $brandDark;
+   border-radius: 12px;
+   text-align: center;
+   &--up {
+      transform: translateY(50px);
+   }
+
+   &--anim {
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform, opacity;
+
+      &.animate {
+         opacity: 1;
+         transform: translateY(0) scale(1);
+      }
+   }
+
+   &--zoom {
+      transform: scale(0.8);
+   }
+}
+
+.cards {
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 20px;
+   background: transparent;
+
+      &__item {
+         background: $bgSecondary;
+         padding: 30px;
+         border-radius: 8px;
+         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+         &.anim-child {
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity;
+            transform: translateY(30px);
+
+            &.animate {
+               opacity: 1;
+               transform: translateY(0) scale(1);
+            }
+         }
+      }
+}
+
+
+
+// =============================================
+.block-container {
+
+   // .block-container__title
+   &__title {
+      font-size: toRem(40);
+      text-transform: capitalize;
+      margin-bottom: toRem(20);
+   }
+}
+
+.list-block {
+   display: flex;
+   flex-direction: column;
+   gap: toRem(20);
+   align-items: center;
+
+   // .list-block__item
+   &__item {
+      background-color: $bgSecondary;
+      text-align: center;
+      text-transform: uppercase;
+      font-size: toRem(20);
+      width: 100%;
+      padding-block: toRem(20);
+      padding-inline: toRem(30);
+
+      &.anim-child {
+         opacity: 0;
+         transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+         will-change: transform, opacity;
+         transform: translateY(30px);
+
+         &.animate {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+         }
+      }
+   }
+}
+
